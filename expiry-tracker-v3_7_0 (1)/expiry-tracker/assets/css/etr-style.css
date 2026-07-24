@@ -1,0 +1,925 @@
+:root {
+	--etr-navy-1: #262b33;
+	--etr-navy-2: #12151b;
+	--etr-blue: #1a63b5;
+	--etr-blue-light: #2f80d8;
+	--etr-blue-bg: #eaf2fc;
+	--etr-blue-bg-hover: #dbe9fa;
+	--etr-red: #e14b52;
+	--etr-red-bg: #fdecec;
+	--etr-green-bg: #e6f7ec;
+	--etr-green-text: #1b8a4c;
+	--etr-text-muted: #6b7280;
+	--etr-border: #e7e9ee;
+	--etr-radius-box: 20px;
+	--etr-radius-pill: 999px;
+	--etr-radius-input: 12px;
+}
+
+.etr-box {
+	max-width: 480px;
+	margin: 0 auto;
+	padding: 24px;
+	border: 1px solid var( --etr-border );
+	border-radius: var( --etr-radius-box );
+	font-family: inherit;
+	direction: rtl;
+	text-align: right;
+	background: #fff;
+	box-shadow: 0 8px 30px rgba( 20, 30, 50, 0.07 );
+}
+
+.etr-box h2 {
+	margin-top: 0;
+	text-align: center;
+	font-size: 19px;
+	font-weight: 800;
+	color: #1b1f27;
+}
+
+.etr-box h3 {
+	font-size: 15px;
+	font-weight: 700;
+	color: #1b1f27;
+}
+
+/* ---------- Back button ---------- */
+
+.etr-back-bar {
+	direction: rtl;
+	text-align: right;
+	margin-bottom: 16px;
+}
+
+.etr-back-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	font-family: inherit;
+	font-size: 13px;
+	font-weight: 700;
+	color: var( --etr-blue );
+	text-decoration: none;
+	background: var( --etr-blue-bg );
+	border: none;
+	border-radius: var( --etr-radius-pill );
+	padding: 8px 16px;
+	cursor: pointer;
+	transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.etr-back-btn:hover,
+.etr-back-btn:focus {
+	background: var( --etr-blue-bg-hover );
+	color: var( --etr-blue );
+	text-decoration: none;
+	transform: translateX( 2px );
+}
+
+.etr-back-btn .etr-back-arrow {
+	font-size: 15px;
+	line-height: 1;
+}
+
+.wrap .etr-back-bar {
+	margin-top: 6px;
+	margin-bottom: 18px;
+}
+
+/* ---------- Scanner ---------- */
+
+/* Before scanning starts this div is genuinely empty (the JS clears it),
+   so it shouldn't reserve any visible space — no more empty gray box
+   sitting above the "شروع اسکن" button. Once html5-qrcode injects the
+   video/canvas into it, cap it to a smaller, centered preview instead of
+   stretching full-width — a barcode scan doesn't need a huge picture. */
+.etr-reader {
+	width: 100%;
+	margin-bottom: 0;
+	border-radius: 16px;
+	overflow: hidden;
+	background: transparent;
+}
+
+.etr-reader:not( :empty ) {
+	min-height: 220px;
+	max-width: 340px;
+	margin: 0 auto 14px;
+	background: #f4f6f9;
+}
+
+.etr-zoom-wrap {
+	margin-bottom: 12px;
+}
+
+.etr-zoom-wrap label {
+	display: block;
+	font-size: 13px;
+	margin-bottom: 4px;
+	color: var( --etr-text-muted );
+}
+
+.etr-zoom-wrap input[type="range"] {
+	width: 100%;
+	accent-color: var( --etr-blue );
+}
+
+/* ---------- Buttons ---------- */
+
+.etr-btn {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	padding: 15px 56px 15px 20px;
+	margin-bottom: 12px;
+	border: none;
+	border-radius: var( --etr-radius-pill );
+	font-size: 15px;
+	font-weight: 700;
+	font-family: inherit;
+	cursor: pointer;
+	transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+	box-sizing: border-box;
+}
+
+.etr-btn:active {
+	transform: scale( 0.98 );
+}
+
+.etr-btn:disabled {
+	opacity: 0.55;
+	cursor: default;
+	transform: none;
+}
+
+/* Primary buttons get the dark pill + blue icon-badge look. */
+.etr-btn-primary {
+	background: linear-gradient( 135deg, var( --etr-navy-1 ), var( --etr-navy-2 ) );
+	color: #fff;
+	box-shadow: 0 6px 16px rgba( 18, 21, 27, 0.25 );
+}
+
+.etr-btn-primary:hover {
+	filter: brightness( 1.08 );
+	box-shadow: 0 8px 20px rgba( 18, 21, 27, 0.32 );
+}
+
+.etr-btn-primary::before {
+	content: '\00BB';
+	position: absolute;
+	right: 8px;
+	top: 50%;
+	transform: translateY( -50% );
+	width: 34px;
+	height: 34px;
+	border-radius: 50%;
+	background: linear-gradient( 135deg, var( --etr-blue-light ), var( --etr-blue ) );
+	color: #fff;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 17px;
+	line-height: 1;
+	box-shadow: 0 2px 6px rgba( 26, 99, 181, 0.55 );
+}
+
+/* Secondary buttons: soft blue chip, no icon badge, for lower-emphasis actions. */
+.etr-btn-secondary {
+	background: var( --etr-blue-bg );
+	color: var( --etr-blue );
+	padding: 13px 20px;
+	box-shadow: none;
+}
+
+.etr-btn-secondary:hover {
+	background: var( --etr-blue-bg-hover );
+}
+
+.etr-msg {
+	margin: 12px 0;
+	padding: 12px 16px;
+	border-radius: 12px;
+	font-size: 13px;
+	font-weight: 600;
+	display: none;
+	border-right: 4px solid transparent;
+}
+
+.etr-msg.etr-msg-success {
+	display: block;
+	background: var( --etr-green-bg );
+	color: var( --etr-green-text );
+	border-right-color: var( --etr-green-text );
+}
+
+.etr-msg.etr-msg-error {
+	display: block;
+	background: var( --etr-red-bg );
+	color: #a02127;
+	border-right-color: var( --etr-red );
+}
+
+.etr-msg.etr-msg-info {
+	display: block;
+	background: var( --etr-blue-bg );
+	color: var( --etr-blue );
+	border-right-color: var( --etr-blue );
+}
+
+.etr-form label,
+.etr-product-info label {
+	display: block;
+	margin-bottom: 14px;
+	font-weight: 700;
+	font-size: 14px;
+	color: #333;
+}
+
+.etr-form input,
+.etr-form select,
+.etr-date-row input {
+	display: block;
+	width: 100%;
+	padding: 12px 14px;
+	margin-top: 7px;
+	border: 1px solid var( --etr-border );
+	border-radius: var( --etr-radius-input );
+	box-sizing: border-box;
+	font-size: 15px;
+	font-family: inherit;
+	background: #fafbfc;
+	transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.etr-form input:focus,
+.etr-form select:focus,
+.etr-date-row input:focus {
+	outline: none;
+	border-color: var( --etr-blue );
+	background: #fff;
+}
+
+.etr-waste-category-filter {
+	display: block;
+	margin: 0 0 12px;
+	font-weight: 700;
+	font-size: 14px;
+	color: #333;
+}
+
+.etr-waste-category-filter select {
+	display: block;
+	width: 100%;
+	max-width: 280px;
+	margin-top: 7px;
+	padding: 10px 12px;
+	border: 1px solid var( --etr-border );
+	border-radius: var( --etr-radius-input );
+	box-sizing: border-box;
+	font-size: 14px;
+	font-family: inherit;
+	background: #fafbfc;
+}
+
+.etr-product-info {
+	margin-top: 18px;
+	padding-top: 18px;
+	border-top: 1px dashed var( --etr-border );
+}
+
+.etr-existing-list {
+	background: #f7f9fb;
+	border-radius: 14px;
+	padding: 12px 16px;
+	margin-bottom: 16px;
+	font-size: 14px;
+}
+
+.etr-existing-ul {
+	list-style: none;
+	margin: 8px 0 0;
+	padding: 0;
+}
+
+.etr-existing-ul li {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	padding: 8px 0;
+	border-bottom: 1px dashed var( --etr-border );
+}
+
+.etr-existing-ul li:last-child {
+	border-bottom: none;
+}
+
+.etr-existing-delete {
+	background: var( --etr-red-bg );
+	color: var( --etr-red );
+	border: none;
+	border-radius: var( --etr-radius-pill );
+	padding: 7px 14px;
+	font-size: 13px;
+	font-weight: 700;
+	font-family: inherit;
+	cursor: pointer;
+	flex-shrink: 0;
+	transition: background 0.15s ease;
+}
+
+.etr-existing-delete:hover {
+	background: #fbd7d8;
+}
+
+.etr-existing-delete:disabled {
+	opacity: 0.5;
+	cursor: default;
+}
+
+.etr-manual-barcode {
+	margin: 12px 0 18px;
+	padding: 14px;
+	background: #f7f9fb;
+	border-radius: 14px;
+}
+
+.etr-manual-barcode label {
+	display: block;
+	margin-bottom: 7px;
+	font-weight: 700;
+	font-size: 14px;
+	color: #333;
+}
+
+.etr-manual-barcode input,
+.etr-manual-barcode select {
+	width: 100%;
+	padding: 12px 14px;
+	margin-bottom: 10px;
+	border: 1px solid var( --etr-border );
+	border-radius: var( --etr-radius-input );
+	box-sizing: border-box;
+	font-size: 15px;
+	font-family: inherit;
+	background: #fff;
+}
+
+.etr-manual-barcode .etr-btn {
+	margin-bottom: 0;
+}
+
+.etr-hint {
+	font-size: 12px;
+	color: var( --etr-text-muted );
+	margin: -8px 0 14px;
+}
+
+.etr-product-cards {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.etr-product-card {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	background: #f7f9fb;
+	border-radius: 14px;
+	padding: 12px 16px;
+	transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.etr-product-card:hover {
+	box-shadow: 0 4px 14px rgba( 20, 30, 50, 0.08 );
+	transform: translateY( -1px );
+}
+
+.etr-product-card-info {
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+	font-size: 14px;
+}
+
+.etr-product-card-info strong {
+	color: #1b1f27;
+}
+
+.etr-product-card-info span {
+	color: var( --etr-text-muted );
+	font-size: 12px;
+}
+
+.etr-pagination {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 14px;
+	margin-top: 16px;
+}
+
+.etr-page-btn {
+	width: auto;
+	margin-bottom: 0;
+	padding: 9px 18px;
+}
+
+.etr-page-info {
+	font-size: 13px;
+	color: var( --etr-text-muted );
+	font-weight: 600;
+}
+
+.etr-date-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-bottom: 10px;
+	align-items: center;
+}
+
+.etr-date-row select {
+	display: block;
+	padding: 12px;
+	margin-top: 6px;
+	border: 1px solid var( --etr-border );
+	border-radius: var( --etr-radius-input );
+	box-sizing: border-box;
+	font-size: 15px;
+	font-family: inherit;
+	flex: 1;
+}
+
+/* Simple day/month/year select group for choosing a Jalali expiry date —
+   no popup, backdrop, or calendar-grid navigation needed. */
+.etr-date-picker-input {
+	display: flex;
+	align-items: stretch;
+	flex-wrap: nowrap;
+	width: 100%;
+	margin-top: 7px;
+	gap: 8px;
+	box-sizing: border-box;
+}
+
+.etr-date-picker-input select {
+	flex: 1;
+	min-width: 0;
+	padding: 11px 2px;
+	border: 1px solid var( --etr-border );
+	border-radius: var( --etr-radius-input );
+	background: #fafbfc;
+	box-sizing: border-box;
+	font-size: 13px;
+	font-family: inherit;
+	text-align: center;
+	color: var( --etr-text-muted );
+	cursor: pointer;
+	transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.etr-date-picker-input select:focus {
+	outline: none;
+	border-color: var( --etr-blue );
+	background: var( --etr-blue-bg );
+	color: #1b1f27;
+}
+
+.etr-date-picker-input .etr-date-month {
+	flex: 1.5;
+}
+
+.etr-date-picker-input.etr-date-picker-filled select {
+	border-color: var( --etr-blue );
+	color: #1b1f27;
+	font-weight: 700;
+}
+
+.etr-date-picker-input .etr-remove-row {
+	flex: 0 0 auto;
+	align-self: stretch;
+	width: 42px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 11px 2px;
+	margin: 0;
+	background: var( --etr-red-bg );
+	color: var( --etr-red );
+	border: 1px solid var( --etr-red-bg );
+	border-radius: var( --etr-radius-input );
+	box-sizing: border-box;
+	font-size: 18px;
+	line-height: 1;
+	font-weight: 700;
+	font-family: inherit;
+	cursor: pointer;
+	transition: background 0.15s ease;
+}
+
+.etr-date-picker-input .etr-remove-row:hover {
+	background: #fbd7d8;
+}
+
+/* ---------- Daily expiry report ---------- */
+
+.etr-box-wide {
+	max-width: 720px;
+}
+
+.etr-report-controls {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: 10px;
+}
+
+.etr-report-controls label {
+	flex: 1 1 220px;
+	min-width: 200px;
+	margin-bottom: 0;
+}
+
+.etr-report-controls-btns {
+	display: flex;
+	gap: 8px;
+}
+
+.etr-report-controls-btns .etr-btn {
+	width: auto;
+	margin-bottom: 0;
+	padding: 12px 18px;
+}
+
+.etr-report-summary {
+	margin: 16px 0;
+	padding: 12px 16px;
+	border-radius: 12px;
+	background: var( --etr-blue-bg );
+	color: var( --etr-blue );
+	font-size: 14px;
+	font-weight: 700;
+}
+
+.etr-report-cards {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.etr-report-card {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 10px 14px;
+	background: #f7f9fb;
+	border-radius: 14px;
+	padding: 14px 18px;
+	border-right: 4px solid var( --etr-blue );
+	transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.etr-report-card:hover {
+	box-shadow: 0 4px 14px rgba( 20, 30, 50, 0.08 );
+	transform: translateY( -1px );
+}
+
+.etr-report-card-info {
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+	font-size: 14px;
+	flex: 1 1 220px;
+}
+
+.etr-report-card-info strong {
+	font-size: 15px;
+	color: #1b1f27;
+}
+
+.etr-report-card-info span {
+	color: var( --etr-text-muted );
+	font-size: 12px;
+}
+
+.etr-report-qty {
+	background: var( --etr-blue-bg );
+	color: var( --etr-blue );
+	border-radius: var( --etr-radius-pill );
+	padding: 5px 12px;
+	font-size: 13px;
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+/* ---------- Product card actions (edit / delete) ---------- */
+
+.etr-product-card {
+	flex-wrap: wrap;
+}
+
+.etr-product-card-actions {
+	display: flex;
+	gap: 8px;
+	flex-shrink: 0;
+	flex: 1 1 100%;
+}
+
+.etr-existing-edit {
+	background: var( --etr-blue-bg );
+	color: var( --etr-blue );
+	border: none;
+	border-radius: var( --etr-radius-pill );
+	padding: 9px 16px;
+	font-size: 13px;
+	font-weight: 700;
+	font-family: inherit;
+	cursor: pointer;
+	flex: 1 1 0;
+	min-height: 40px;
+	transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.etr-existing-edit:hover {
+	background: var( --etr-blue-bg-hover );
+}
+
+.etr-existing-delete {
+	flex: 1 1 0;
+	min-height: 40px;
+}
+
+.etr-existing-expiry {
+	background: var( --etr-green-bg );
+	color: var( --etr-green-text );
+	border: none;
+	border-radius: var( --etr-radius-pill );
+	padding: 9px 16px;
+	font-size: 13px;
+	font-weight: 700;
+	font-family: inherit;
+	cursor: pointer;
+	flex: 1 1 0;
+	min-height: 40px;
+	transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.etr-existing-expiry:hover {
+	background: #d9f0e2;
+}
+
+.etr-existing-expiry:disabled {
+	opacity: 0.5;
+	cursor: default;
+}
+
+.etr-existing-edit:disabled,
+.etr-existing-delete:disabled {
+	opacity: 0.5;
+	cursor: default;
+}
+
+/* ---------- User cards (manage users screen) ---------- */
+
+.etr-user-cards {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.etr-user-card {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 10px;
+	background: #f7f9fb;
+	border-radius: 14px;
+	padding: 12px 16px;
+	transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.etr-user-card:hover {
+	box-shadow: 0 4px 14px rgba( 20, 30, 50, 0.08 );
+	transform: translateY( -1px );
+}
+
+.etr-user-card-info {
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+	font-size: 14px;
+}
+
+.etr-user-card-info strong {
+	color: #1b1f27;
+}
+
+.etr-user-card-info span {
+	color: var( --etr-text-muted );
+	font-size: 12px;
+}
+
+.etr-role-badge {
+	display: inline-block;
+	background: var( --etr-blue-bg );
+	color: var( --etr-blue );
+	border-radius: var( --etr-radius-pill );
+	padding: 2px 10px;
+	font-size: 11px;
+	font-weight: 700;
+	width: fit-content;
+}
+
+.etr-user-card-actions {
+	display: flex;
+	gap: 8px;
+	flex-shrink: 0;
+	flex: 1 1 100%;
+}
+
+.etr-user-card-actions .etr-existing-edit,
+.etr-user-card-actions .etr-existing-expiry {
+	flex: 1 1 0;
+}
+
+#etr-add-user-btn {
+	margin: 4px 0 16px;
+}
+
+/* ---------- Generic modal (edit product / confirm delete) ---------- */
+
+.etr-modal-backdrop {
+	position: fixed;
+	inset: 0;
+	background: rgba( 15, 20, 30, 0.5 );
+	z-index: 1001;
+	backdrop-filter: blur( 1px );
+}
+
+.etr-modal {
+	position: fixed;
+	top: 50%;
+	left: 50%;
+	transform: translate( -50%, -50% );
+	z-index: 1002;
+	background: #fff;
+	border-radius: 22px;
+	box-shadow: 0 20px 50px rgba( 15, 20, 30, 0.3 );
+	padding: 22px;
+	width: 90vw;
+	max-width: 360px;
+	max-height: 85vh;
+	overflow-y: auto;
+	direction: rtl;
+	text-align: right;
+	font-family: inherit;
+	box-sizing: border-box;
+}
+
+.etr-modal h3 {
+	margin: 0 0 16px;
+	font-size: 17px;
+	font-weight: 800;
+	color: #1b1f27;
+	text-align: center;
+}
+
+.etr-modal p {
+	margin: 0 0 20px;
+	font-size: 14px;
+	line-height: 1.9;
+	color: #333;
+	text-align: center;
+}
+
+.etr-modal p.etr-modal-info-line {
+	margin: 0 0 6px;
+	text-align: right;
+}
+
+.etr-modal h3.etr-modal-subheading {
+	text-align: right;
+	margin: 18px 0 10px;
+	padding-top: 14px;
+	border-top: 1px dashed var( --etr-border );
+}
+
+.etr-modal .etr-msg {
+	margin: 0 0 12px;
+}
+
+.etr-modal-actions {
+	display: flex;
+	gap: 10px;
+	margin-top: 4px;
+}
+
+.etr-modal-actions .etr-btn {
+	margin-bottom: 0;
+	width: auto;
+	flex: 1 1 0;
+	min-height: 48px;
+	padding: 13px 10px;
+	justify-content: center;
+	font-size: 14px;
+	line-height: 1.3;
+	text-align: center;
+	white-space: normal;
+}
+
+/* The default primary button reserves space on the right for a decorative
+   round arrow badge (::before) sized for a full-width standalone button.
+   Inside a paired action row the button is much narrower, so that badge
+   would sit on top of the label instead of beside it — remove it here. */
+.etr-modal-actions .etr-btn-primary::before {
+	content: none;
+}
+
+/* Put the prominent action (save/confirm) first regardless of DOM order,
+   so on both the side-by-side row (desktop) and the stacked column
+   (small screens below) it reads as the primary, more visible option. */
+.etr-modal-actions .etr-btn-secondary {
+	order: 2;
+}
+
+.etr-modal-actions .etr-btn-primary,
+.etr-modal-actions .etr-modal-btn-danger {
+	order: 1;
+}
+
+.etr-modal-btn-danger {
+	background: linear-gradient( 135deg, #e14b52, #a02127 );
+	color: #fff;
+	box-shadow: 0 6px 16px rgba( 225, 75, 82, 0.3 );
+}
+
+.etr-modal-btn-danger:hover {
+	filter: brightness( 1.08 );
+}
+
+/* ---------- Small-screen polish ---------- */
+
+@media ( max-width: 480px ) {
+	.etr-box {
+		padding: 18px 16px;
+		border-radius: 16px;
+	}
+
+	/* Full-width, evenly split edit/delete buttons read far more clearly
+	   as tappable actions on a narrow phone screen than two small pills
+	   floating next to the product text. */
+	.etr-product-card,
+	.etr-user-card {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 12px;
+	}
+
+	.etr-product-card-actions,
+	.etr-user-card-actions {
+		gap: 10px;
+	}
+
+	.etr-existing-edit,
+	.etr-existing-delete,
+	.etr-existing-expiry {
+		padding: 11px 14px;
+		font-size: 14px;
+		min-height: 44px;
+	}
+
+	/* Stack modal buttons instead of squeezing two side by side — each
+	   gets the full width and the label is never at risk of clipping. */
+	.etr-modal {
+		width: 92vw;
+		padding: 20px 18px;
+	}
+
+	.etr-modal-actions {
+		flex-direction: column;
+		gap: 10px;
+	}
+
+	.etr-modal-actions .etr-btn {
+		width: 100%;
+		min-height: 50px;
+		font-size: 15px;
+		white-space: normal;
+	}
+
+	.etr-pagination {
+		gap: 8px;
+	}
+
+	.etr-page-btn {
+		padding: 10px 14px;
+		font-size: 13px;
+	}
+}
